@@ -1,6 +1,6 @@
 # ChatWllama
 
-A LangChain.js integration for [Wllama](https://github.com/jina-ai/wllama) - a local LLM inference library using WebAssembly.
+A LangChain.js integration for [Wllama](https://github.com/jina-ai/wllama) - a WebAssembly binding for llama.cpp
 
 ## Installation
 
@@ -32,7 +32,7 @@ The package requires:
 `ChatWllama` is a chat model that connects to Wllama models for local LLM inference. It provides:
 
 - Support for streaming and non-streaming responses
-- Multiple sampling parameters (temperature, top_p, top_k, min_p, presence_penalty, ...)
+- Multiple sampling parameters (`temperature`, `top_p`, `top_k`, `min_p`, `presence_penalty`, ...)
 - Tool call support
 
 #### Basic Usage
