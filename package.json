@@ -58,6 +58,7 @@
     "vite": "catalog:",
     "vite-plus": "catalog:"
   },
+  "packageManager": "pnpm@12.18.0",
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
