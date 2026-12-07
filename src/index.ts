@@ -46,16 +46,9 @@ import {
   type LoadModelParams,
 } from "@wllama/wllama";
 import { Logger, LogLevel } from "tslog";
+import { type WllamaConfigPaths, CONFIG_PATHS } from "./config-paths";
 
 const DEFAULT_TEMPERATURE = 1.0;
-
-const CONFIG_PATHS = {
-  default: "../esm/wasm/wllama.wasm",
-};
-
-export interface WllamaConfigPaths {
-  default: string;
-}
 
 type ChatCompletionOptionsParameters = Parameters<Wllama["createChatCompletion"]>;
 type ChatCompletionOptions = ChatCompletionOptionsParameters[0] & {
