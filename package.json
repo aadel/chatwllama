@@ -30,10 +30,7 @@
   ],
   "type": "module",
   "exports": {
-    ".": {
-      "types": "./dist/index.d.mts",
-      "default": "./dist/index.mjs"
-    },
+    ".": "./dist/index.mjs",
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -47,9 +44,6 @@
     "prepublishOnly": "vp run build"
   },
   "dependencies": {
-    "@langchain/core": "^1.2.9",
-    "@wllama/wllama": "^3.8.1",
-    "langchain": "^1.5.10",
     "tslog": "^5.2.0"
   },
   "devDependencies": {
@@ -58,7 +52,10 @@
     "vite": "catalog:",
     "vite-plus": "catalog:"
   },
-  "packageManager": "pnpm@12.18.0",
+  "peerDependencies": {
+    "@langchain/core": "^1.5.1",
+    "@wllama/wllama": "^4.0.0"
+  },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
@@ -68,5 +65,6 @@
   },
   "engines": {
     "node": ">=20"
-  }
+  },
+  "packageManager": "pnpm@12.18.0"
 }
