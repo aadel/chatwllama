@@ -46,7 +46,10 @@ import {
   type LoadModelParams,
 } from "@wllama/wllama";
 import { Logger, LogLevel } from "tslog";
+
 import { type WllamaConfigPaths, CONFIG_PATHS } from "./config-paths";
+
+export { WllamaEmbeddings } from "./embeddings";
 
 const DEFAULT_TEMPERATURE = 1.0;
 
