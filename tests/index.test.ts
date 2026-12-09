@@ -506,7 +506,7 @@ describe("ChatWllama", () => {
       output_tokens: 3,
       total_tokens: 5,
       input_token_details: {},
-      output_token_details: {}
+      output_token_details: {},
     });
   });
 
