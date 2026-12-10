@@ -73,6 +73,46 @@ const result = await model._generate([new HumanMessage({ content: "Hello!" })], 
 - Set `stream: true` in model initialization or via `model.streaming`
 - Abort control via `options.signal` in both streaming and non-streaming modes
 
+## Embeddings
+
+### WllamaEmbeddings
+
+`WllamaEmbeddings` generates vector embeddings for text using local embedding models running in Wllama. It extends LangChain's `Embeddings` base class, so it can be used anywhere LangChain.js expects an embeddings model.
+
+- `embedQuery(document)` - embed a single query or document
+- `embedDocuments(documents)` - embed multiple documents
+- Embeddings support must be enabled with `embeddings: true`
+- Pooling strategy is configurable via `pooling_type`, defaulting to `"mean"`
+- Inference runs in-browser - no external API
+
+#### Basic Usage
+
+```typescript
+import { WllamaEmbeddings } from "chatwllama";
+
+const embeddings = new WllamaEmbeddings(
+  { repo: "CompendiumLabs/bge-base-en-v1.5-gguf", file: "bge-base-en-v1.5-q4_k_m.gguf" },
+  { embeddings: true },
+);
+
+// Load the embeddings model
+await embeddings.initialize();
+
+// Embed a single query
+const queryEmbedding = await embeddings.embedQuery("What is WebAssembly?");
+// queryEmbedding: number[]
+
+// Embed multiple documents
+const documentEmbeddings = await embeddings.embedDocuments([
+  "WebAssembly runs sandboxed code in the browser.",
+  "LangChain.js provides composable building blocks for LLM applications.",
+]);
+// documentEmbeddings: number[][]
+
+console.log(queryEmbedding);
+console.log(documentEmbeddings);
+```
+
 ## Tool Calling
 
 Tool calling allows the model to invoke external functions during response generation.
